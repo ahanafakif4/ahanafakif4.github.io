@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Site</title>
+    <style>
+        /* Base Dark Mode Styles */
+        :root {
+            --bg: #000000;
+            --text: #ffffff;
+            --nav-red: #ff4500;
+            --accent-green: #4caf50;
+            --date-pink: #f06292;
+            --motto-gray: #888;
+        }
+
+        /* Light Mode Variables */
+        body.light-mode {
+            --bg: #ffffff;
+            --text: #000000;
+            --motto-gray: #555;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+            max-width: 650px;
+            margin: 0 auto;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .mushroom { font-size: 48px; margin-bottom: 20px; }
+
+        .header-section { margin-bottom: 30px; }
+        .name { font-size: 2rem; font-weight: bold; margin-bottom: 5px; }
+        .motto { color: var(--motto-gray); font-size: 1rem; }
+
+        nav { margin-bottom: 40px; display: flex; gap: 20px; font-weight: bold; font-size: 1.2rem; }
+        nav a { color: var(--nav-red); text-decoration: none; cursor: pointer; }
+        nav a:hover { text-decoration: underline; }
+        .active-nav { text-decoration: underline; }
+
+        .section { display: none; }
+        .active { display: block; }
+
+        /* Content Styling */
+        ul { list-style-type: disc; padding-left: 20px; }
+        li { margin-bottom: 12px; }
+        .green { color: var(--accent-green); }
+        .pink { color: var(--date-pink); font-size: 0.9em; }
+
+        .post-link { color: var(--accent-green); cursor: pointer; text-decoration: none; }
+        .post-link:hover { text-decoration: underline; }
+        .back-btn { color: var(--nav-red); cursor: pointer; margin-bottom: 20px; display: inline-block; font-weight: bold; }
+    </style>
+</head>
+<body id="themeBody">
+
+    <div class="mushroom">🍄</div>
+
+    <div class="header-section">
+        <div class="name">Ahanaf Akif</div>
+        <div class="motto">figuring out life</div>
+    </div>
+
+    <nav>
+        <a id="nav-about" onclick="showSection('about')" class="active-nav">about</a>
+        <a id="nav-posts" onclick="showSection('posts')">posts</a>
+        <a id="themeToggle" onclick="toggleTheme()">dark</a>
+    </nav>
+
+    <div id="about" class="section active">
+        <ul>
+            <li>i am building projects with AI</li>
+            <li>previously <span class="green">CTO</span> and co-founder:
+                <ul>
+                    <li>scaled engineering 0 → 100</li>
+                    <li>company <span class="green">acquired</span> in 2025</li>
+                </ul>
+            </li>
+            <li>i enjoy reading, weightlifting, and minimalist code</li>
+        </ul>
+        
+        <h2 style="margin-top: 30px;">socials</h2>
+        <ul>
+            <li><a href="#" class="green" style="text-decoration:none;">twitter</a></li>
+            <li><a href="#" class="green" style="text-decoration:none;">instagram</a></li>
+        </ul>
+    </div>
+
+    <div id="posts" class="section">
+        <h1 style="font-size: 1.8rem;">I have to write blogs</h1>
+        <ul>
+            <li>
+                <span class="post-link" onclick="openPost('post1')">I am rich and have no idea what to do with my life</span> 
+                <span class="pink">(January 2, 2025)</span>
+            </li>
+        </ul>
+    </div>
+
+    <div id="post1" class="section">
+        <div class="back-btn" onclick="showSection('posts')">← back</div>
+        <h1>I am rich and have no idea what to do with my life</h1>
+        <p>This is where your full article text goes. You can write as much as you want here.</p>
+        <p>You can even add more <span class="green">colored text</span> or lists inside your posts.</p>
+    </div>
+
+    <script>
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            // Remove underline from all nav
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-nav'));
+            
+            // Show selected section
+            document.getElementById(id).classList.add('active');
+            // Add underline to selected nav
+            if(id === 'about' || id === 'posts') {
+                document.getElementById('nav-' + id).classList.add('active-nav');
+            }
+        }
+
+        function openPost(postId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(postId).classList.add('active');
+        }
+
+        function toggleTheme() {
+            const body = document.getElementById('themeBody');
+            const btn = document.getElementById('themeToggle');
+            body.classList.toggle('light-mode');
+            
+            if(body.classList.contains('light-mode')) {
+                btn.innerText = 'light';
+            } else {
+                btn.innerText = 'dark';
+            }
+        }
+    </script>
+</body>
+</html>
